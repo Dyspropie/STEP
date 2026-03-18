@@ -1,58 +1,66 @@
+class CharacterPattern {
+
+    private char character;
+    private String[] pattern;
+
+    // Constructor
+    public CharacterPattern(char character, String[] pattern) {
+        this.character = character;
+        this.pattern = pattern;
+    }
+
+    // Getter
+    public String[] getPattern() {
+        return pattern;
+    }
+}
+
 public class OOPSBannerApp {
 
     public static void main(String[] args) {
 
-        // Letter O
-        String[] O = {
-                "   ***    ",
-                " **   **  ",
-                "**     ** ",
-                "**     ** ",
-                "**     ** ",
-                "**     ** ",
-                "**     ** ",
-                " **   **  ",
-                "   ***    "
-        };
+        CharacterPattern O = new CharacterPattern('O', new String[]{
+            "  ***  ",
+            " **  ** ",
+            "**    **",
+            "**    **",
+            "**    **",
+            " **  ** ",
+            "  ***  "
+        });
 
-        // Letter P
-        String[] P = {
-                "******    ",
-                "**    **  ",
-                "**     ** ",
-                "**    **  ",
-                "******    ",
-                "**        ",
-                "**        ",
-                "**        ",
-                "**        "
-        };
+        CharacterPattern P = new CharacterPattern('P', new String[]{
+            " ****  ",
+            "**   **",
+            "**   **",
+            "****   ",
+            "**     ",
+            "**     ",
+            "**     "
+        });
 
-        // Letter S
-        String[] S = {
-                " *****     ",
-                "**     **  ",
-                "**          ",
-                " **          ",
-                "   ***        ",
-                "      **      ",
-                "       **     ",
-                "**     **     ",
-                " *****        "
-        };
+        CharacterPattern S = new CharacterPattern('S', new String[]{
+            " **** ",
+            "**    ",
+            "**    ",
+            " ***  ",
+            "    **",
+            "    **",
+            " **** "
+        });
 
-        // Word OOPS stored as 2D array
-        String[][] letters = { O, O, P, S };
+        String[] banner = new String[7];
 
-        // Loop row by row
-        for (int row = 0; row < 9; row++) {
+        String[] Opat = O.getPattern();
+        String[] Ppat = P.getPattern();
+        String[] Spat = S.getPattern();
 
-            for (int col = 0; col < letters.length; col++) {
-                System.out.print(letters[col][row] + "   ");
-            }
+        for (int i = 0; i < 7; i++) {
+            banner[i] = String.join("   ", Opat[i], Opat[i], Ppat[i], Spat[i]);
+        }
 
-            System.out.println(); // Move to next line
+        for (String line : banner) {
+            System.out.println(line);
         }
     }
 }
-//UC5
